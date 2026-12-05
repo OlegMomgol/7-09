@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Расписание на день</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1e1e2f; color: #fff; text-align: center; padding: 40px; }
+        h1 { margin-bottom: 30px; }
+        .buttons { margin-bottom: 30px; }
+        button {
+            padding: 10px 20px; margin: 5px; border: none; border-radius: 5px;
+            background: #4a4a8a; color: #fff; cursor: pointer; font-size: 16px;
+        }
+        button:hover { background: #6a6ab0; }
+        button.active { background: #ff6b6b; }
+        .schedule-box {
+            background: #2a2a40; padding: 20px; border-radius: 10px;
+            max-width: 500px; margin: 0 auto; text-align: left;
+        }
+        .schedule-box h2 { text-align: center; margin-top: 0; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px; border-bottom: 1px solid #444; }
+    </style>
+</head>
+<body>
+    <h1>Расписание на день</h1>
+
+    <form method="POST" class="buttons">
+        {% for day in days %}
+            <button type="submit" name="day" value="{{ day }}"
+                class="{% if day == selected_day %}active{% endif %}">
+                {{ day }}
+            </button>
+        {% endfor %}
+    </form>
+
+    <div class="schedule-box">
+        <h2>{{ selected_day }}</h2>
+        {% if lessons %}
+            <ul>
+                {% for lesson in lessons %}
+                    <li>{{ lesson }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Занятий нет</p>
+        {% endif %}
+    </div>
+</body>
+</html>
